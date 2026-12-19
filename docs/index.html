@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Vocab</title>
+<meta name="description" content="Study SAT vocabulary with flashcards, a learn mode and custom quizzes.">
+<meta name="theme-color" content="#ffcf33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAT Vocab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-38 32 32)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 26h6v12H6a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" fill="#ff7a98"/><rect x="12" y="26" width="7" height="12" fill="#c8ccd4"/><rect x="19" y="26" width="25" height="12" fill="#ffcf33"/><path d="M19 34h25v4H19z" fill="#e7a900" stroke="none"/><path d="M44 26l14 6-14 6z" fill="#f3cf9f"/><path d="M53.4 30l4.6 2-4.6 2z" fill="currentColor"/></g></svg>
+    <h1>SAT Vocab</h1>
+  </div>
+  <p id="sub" class="sub">Loading words…</p>
+</header>
+
+<main id="main">
+  <!-- Study hub -->
+  <section id="v-home" class="view">
+    <article class="card today">
+      <header class="ctag"><span>Today's review</span><span id="h-date"></span></header>
+      <div class="nums"><div><b id="h-due">0</b><span>due</span></div><div><b id="h-new">0</b><span>new</span></div></div>
+      <p id="h-note" class="note"></p>
+      <button id="h-start" class="btn pri wide" data-act="start-today">Start review</button>
+    </article>
+    <div id="h-resume" class="resume" hidden><p id="h-resume-text"></p><button class="btn ghost" style="box-shadow:inset 0 0 0 2px currentColor;color:inherit" data-act="discard">Discard</button><button class="btn pri" style="background:var(--bg);color:var(--ink)" data-act="resume">Continue</button></div>
+    <h3>Ways to study</h3>
+    <div class="modes">
+      <button class="mode" data-go="flash-setup"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span><span><b>Flashcards</b><small>Flip cards and mark the words you know</small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="mode" data-go="learn-setup"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c3 2.5 9 2.5 12 0v-5.5"/></svg></span><span><b>Learn</b><small>Read a definition, pick the right word from four</small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="mode" data-go="quiz-setup"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></svg></span><span><b>Quiz</b><small>Choose how many questions and what kinds</small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Flashcards setup -->
+  <section id="v-flash-setup" class="view" hidden>
+    <button class="backlink" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Study</button>
+    <h2>Flashcards</h2>
+    <p class="lead">Flip each card, then say whether you knew it. Missed cards come back a few cards later.</p>
+    <h3>Which cards</h3>
+    <div class="choices" role="radiogroup" aria-label="Which cards">
+      <label class="choice"><input type="radio" name="fdeck" value="today" checked><span><b>Today's review</b><small id="fd-today"></small></span></label>
+      <label class="choice"><input type="radio" name="fdeck" value="trouble"><span><b>Trouble words</b><small id="fd-trouble"></small></span></label>
+      <label class="choice"><input type="radio" name="fdeck" value="star"><span><b>Starred words</b><small id="fd-star"></small></span></label>
+      <label class="choice"><input type="radio" name="fdeck" value="studied"><span><b>Words I've studied</b><small id="fd-studied"></small></span></label>
+      <label class="choice"><input type="radio" name="fdeck" value="all"><span><b>All words, shuffled</b><small id="fd-all"></small></span></label>
+    </div>
+    <div id="fcount-wrap">
+      <h3>How many cards</h3>
+      <div class="seg" role="radiogroup" aria-label="How many cards">
+        <input type="radio" name="fcount" id="fc10" value="10"><label for="fc10">10</label>
+        <input type="radio" name="fcount" id="fc20" value="20" checked><label for="fc20">20</label>
+        <input type="radio" name="fcount" id="fc50" value="50"><label for="fc50">50</label>
+        <input type="radio" name="fcount" id="fc0" value="0"><label for="fc0">All</label>
+      </div>
+    </div>
+    <h3>Front of the card</h3>
+    <div class="seg" role="radiogroup" aria-label="Front of the card">
+      <input type="radio" name="ffront" id="ffw" value="word" checked><label for="ffw">Word</label>
+      <input type="radio" name="ffront" id="ffd" value="def"><label for="ffd">Definition</label>
+    </div>
+    <div class="startbar"><button class="btn pri wide" data-act="start-flash">Start flashcards</button></div>
+  </section>
+
+  <!-- Learn setup -->
+  <section id="v-learn-setup" class="view" hidden>
+    <button class="backlink" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Study</button>
+    <h2>Learn</h2>
+    <p class="lead">You see a definition and pick the matching word from four choices. Each word keeps coming back until you get it right twice.</p>
+    <h3>Which words</h3>
+    <div class="choices" role="radiogroup" aria-label="Which words">
+      <label class="choice"><input type="radio" name="lsrc" value="new" checked><span><b>New words</b><small id="ls-new"></small></span></label>
+      <label class="choice"><input type="radio" name="lsrc" value="trouble"><span><b>Trouble words</b><small id="ls-trouble"></small></span></label>
+      <label class="choice"><input type="radio" name="lsrc" value="star"><span><b>Starred words</b><small id="ls-star"></small></span></label>
+      <label class="choice"><input type="radio" name="lsrc" value="studied"><span><b>Words I've studied</b><small id="ls-studied"></small></span></label>
+      <label class="choice"><input type="radio" name="lsrc" value="all"><span><b>Any words</b><small id="ls-all"></small></span></label>
+    </div>
+    <h3>Words per round</h3>
+    <div class="seg" role="radiogroup" aria-label="Words per round">
+      <input type="radio" name="lsize" id="ls5" value="5"><label for="ls5">5</label>
+      <input type="radio" name="lsize" id="ls10" value="10" checked><label for="ls10">10</label>
+      <input type="radio" name="lsize" id="ls15" value="15"><label for="ls15">15</label>
+      <input type="radio" name="lsize" id="ls20" value="20"><label for="ls20">20</label>
+    </div>
+    <div class="startbar"><button class="btn pri wide" data-act="start-learn">Start learning</button></div>
+  </section>
+
+  <!-- Quiz setup -->
+  <section id="v-quiz-setup" class="view" hidden>
+    <button class="backlink" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Study</button>
+    <h2>Quiz</h2>
+    <p class="lead">A scored practice round. Pick how long it is and which kinds of questions it asks.</p>
+    <h3>Number of questions</h3>
+    <div class="stepper"><button data-act="qminus" aria-label="Fewer questions">−</button><output id="qn" aria-live="polite">10</output><button data-act="qplus" aria-label="More questions">+</button><span>questions</span></div>
+    <div id="presets" class="presets"></div>
+    <h3>Question types</h3>
+    <div class="choices">
+      <label class="choice"><input type="checkbox" name="qtype" value="def" checked><span><b>Word → meaning</b><small>See a word, pick its definition</small></span></label>
+      <label class="choice"><input type="checkbox" name="qtype" value="word" checked><span><b>Meaning → word</b><small>See a definition, pick the word</small></span></label>
+      <label class="choice"><input type="checkbox" name="qtype" value="ctx" checked><span><b>Fill in the blank</b><small>Pick the word that completes a sentence</small></span></label>
+      <label class="choice"><input type="checkbox" name="qtype" value="syn"><span><b>Synonyms</b><small>Pick the word closest in meaning to another</small></span></label>
+    </div>
+    <h3>Words from</h3>
+    <div class="choices" role="radiogroup" aria-label="Words from">
+      <label class="choice"><input type="radio" name="qfrom" value="all" checked><span><b>All words</b><small id="qf-all"></small></span></label>
+      <label class="choice"><input type="radio" name="qfrom" value="studied"><span><b>Words I've studied</b><small id="qf-studied"></small></span></label>
+      <label class="choice"><input type="radio" name="qfrom" value="trouble"><span><b>Trouble words</b><small id="qf-trouble"></small></span></label>
+      <label class="choice"><input type="radio" name="qfrom" value="star"><span><b>Starred words</b><small id="qf-star"></small></span></label>
+    </div>
+    <p id="qwarn" class="warn" hidden></p>
+    <div class="startbar"><button class="btn pri wide" id="qstart" data-act="start-quiz">Start quiz</button></div>
+  </section>
+
+  <!-- Play views (filled by app.js) -->
+  <section id="v-flash" class="view fill" hidden></section>
+  <section id="v-learn" class="view" hidden></section>
+  <section id="v-quiz" class="view" hidden></section>
+
+  <!-- Word list -->
+  <section id="v-words" class="view" hidden>
+    <input id="q" type="search" placeholder="Search words, meanings, synonyms" aria-label="Search words" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div id="chips" class="chips"></div>
+    <ul id="wlist" class="list"></ul>
+    <button id="wmore" class="btn ghost wide showmore" data-act="wmore" hidden>Show more</button>
+  </section>
+
+  <!-- Progress -->
+  <section id="v-progress" class="view" hidden>
+    <p class="big" id="p-big"></p>
+    <div class="pencil"><i id="p-bar"></i></div>
+    <div id="p-figs" class="figs"></div>
+    <h3>Where your words are</h3>
+    <p class="note">Each "I knew it" moves a word up a level, and it waits longer before coming back. Levels 4 and 5 count as mastered. A miss sends it back to level 0.</p>
+    <div id="p-bars" class="bars"></div>
+    <h3>Answers per day, last two weeks</h3>
+    <div id="p-cols" class="cols"></div>
+    <h3>New words per day</h3>
+    <div class="seg" role="radiogroup" aria-label="New words per day">
+      <input type="radio" name="per" id="per5" value="5"><label for="per5">5</label>
+      <input type="radio" name="per" id="per10" value="10"><label for="per10">10</label>
+      <input type="radio" name="per" id="per15" value="15"><label for="per15">15</label>
+      <input type="radio" name="per" id="per20" value="20"><label for="per20">20</label>
+      <input type="radio" name="per" id="per30" value="30"><label for="per30">30</label>
+    </div>
+    <h3>Back up your progress</h3>
+    <p class="note">Your progress is saved on this phone. Copy a backup code now and then and keep it in Notes, so you can restore it if the app is ever deleted.</p>
+    <div class="acts"><button class="btn ghost" data-act="backup">Copy backup code</button><button class="btn ghost" data-act="restore-open">Restore</button></div>
+    <div id="restorebox" hidden>
+      <textarea id="restore-text" rows="4" placeholder="Paste a backup code here" aria-label="Backup code"></textarea>
+      <button class="btn pri wide" data-act="restore">Restore progress</button>
+    </div>
+    <h3>Start over</h3>
+    <div id="resetbox"></div>
+    <p class="note" style="margin-top:22px"><span id="p-words"></span> words. Definitions and example sentences were written for this app.</p>
+  </section>
+</main>
+
+<nav id="tabs" aria-label="Sections">
+  <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Study</button>
+  <button data-tab="words"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>Words</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M11 17V6M16 17v-8M20 17V3"/></svg>Progress</button>
+</nav>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
